@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <header class="app-header">
+            <div class="header-title">
+                <span class="phone-icon" aria-hidden="true">📱</span>
+                <h1>Weather App</h1>
+            </div>
+            
+            <div class="search-container">
+                <input type="text" id="search-input" placeholder="Lagos" aria-label="Search city weather profile">
+                <button id="search-btn">Search</button>
+            </div>
+        </header>
+
+        <main id="main-content">
+            
+            <div id="status-message" class="status-message hidden" role="status" aria-live="polite"></div>
+
+            <div id="weather-content" class="hidden">
+                
+                <section class="hero-section" aria-labelledby="city-country">
+                    <div id="hero-icon" class="weather-icon-animated" aria-hidden="true">☀️</div>
+                    
+                    <h2 id="city-country">Lagos, Nigeria</h2>
+                    
+                    <div id="current-temp" class="temperature-display">32°C</div>
+                    
+                    <div id="weather-desc" class="weather-meta">Sunny · Feels like 36°C</div>
+                </section>
+
+                <section class="stats-row" aria-label="Current detailed conditions">
+                    <div class="stat-col">
+                        <span class="stat-label">Humidity</span>
+                        <span id="humidity-value" class="stat-value">78%</span>
+                    </div>
+                    
+                    <div class="stat-col">
+                        <span class="stat-label">Wind</span>
+                        <span id="wind-value" class="stat-value">14 km/h</span>
+                    </div>
+                    
+                    <div class="stat-col">
+                        <span class="stat-label">UV Index</span>
+                        <span id="uv-value" class="stat-value">High</span>
+                    </div>
+                </section>
+
+                <section class="forecast-section" aria-labelledby="forecast-title">
+                    <h3 id="forecast-title">5-DAY FORECAST</h3>
+                    
+                    <div id="forecast-container" class="forecast-list">
+                        </div>
+                </section>
+                
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
