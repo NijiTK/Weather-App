@@ -17,12 +17,10 @@ searchInput.addEventListener('keypress', (e) => {
 /**
  * Main application initializer executed on file run.
   */
-/**
-* Handles Bonus Feature: Automatic browser Geolocation lookup.
- */
+
 function init() {
     if (navigator.geolocation) {
-        // Clear UI states and notify user location fetch has begun
+        // Notify user location fetch has begun
         showStatus('Detecting your location...', 'loading');
         
         navigator.geolocation.getCurrentPosition(
