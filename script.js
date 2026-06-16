@@ -1,22 +1,24 @@
 /**
- * Global configurations and element selectors
+ * Global configurations and element selector
  */
 const searchInput = document.getElementById('search-input');
 const searchBtn = document.getElementById('search-btn');
 const weatherContent = document.getElementById('weather-content');
 const statusMessage = document.getElementById('status-message');
 
-// Event listener triggered via Search Button tap
+// Event listener triggered by search
 searchBtn.addEventListener('click', handleSearch);
 
-// Event listener triggered via pressing 'Enter' key inside input field
+// Event listener triggered by pressing 'Enter'
 searchInput.addEventListener('keypress', (e) => {
     if (e.key === 'Enter') handleSearch();
 });
 
 /**
  * Main application initializer executed on file run.
- * Handles Bonus Feature: Automatic browser Geolocation lookup.
+  */
+/**
+* Handles Bonus Feature: Automatic browser Geolocation lookup.
  */
 function init() {
     if (navigator.geolocation) {
@@ -27,7 +29,7 @@ function init() {
             async (position) => {
                 const { latitude, longitude } = position.coords;
                 try {
-                    // Fetch dynamic localized metric array data directly via coordinates
+                    // Fetch dynamic localized metric array data directly through coordinates
                     await getWeather(latitude, longitude, "Your Location", "Local");
                 } catch (err) {
                     showError("Could not retrieve weather for your location.");
@@ -82,7 +84,7 @@ function getWeatherDescription(code) {
 }
 
 /**
- * Controller process orchestrating UI strings into valid asynchronous API coordinate payloads
+ * Controller processes orchestrating UI strings into valid asynchronous API coordinate payloads
  */
 async function handleSearch() {
     const query = searchInput.value.trim();
